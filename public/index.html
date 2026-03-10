@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ბებია-ბებია | ქართული ზღაპრების გენერატორი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🏔️</span>
+        <h1>ბებია-ბებია</h1>
+        <p class="subtitle">ქართული ზღაპრების გენერატორი</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="childName">ბავშვის სახელი</label>
+            <input type="text" id="childName" placeholder="მაგ: ნიკა, მარიამი...">
+          </div>
+          <div class="form-group form-group-small">
+            <label for="childAge">ასაკი</label>
+            <input type="number" id="childAge" min="2" max="14" placeholder="5">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ზღაპრის ხანგრძლივობა</label>
+          <div class="duration-options">
+            <label class="duration-card">
+              <input type="radio" name="duration" value="short" checked>
+              <div class="duration-content">
+                <span class="duration-icon">🕐</span>
+                <span class="duration-label">1-3 წუთი</span>
+                <span class="duration-desc">მოკლე</span>
+              </div>
+            </label>
+            <label class="duration-card">
+              <input type="radio" name="duration" value="medium">
+              <div class="duration-content">
+                <span class="duration-icon">🕑</span>
+                <span class="duration-label">3-6 წუთი</span>
+                <span class="duration-desc">საშუალო</span>
+              </div>
+            </label>
+            <label class="duration-card">
+              <input type="radio" name="duration" value="long">
+              <div class="duration-content">
+                <span class="duration-icon">🕕</span>
+                <span class="duration-label">6+ წუთი</span>
+                <span class="duration-desc">გრძელი</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ზღაპრის თემა</label>
+          <div class="theme-options">
+            <label class="theme-card">
+              <input type="radio" name="theme" value="სიკეთე და მეგობრობა" checked>
+              <div class="theme-content">
+                <span class="theme-icon">💛</span>
+                <span class="theme-label">სიკეთე და მეგობრობა</span>
+              </div>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="თავგადასავალი და სიმამაცე">
+              <div class="theme-content">
+                <span class="theme-icon">⚔️</span>
+                <span class="theme-label">თავგადასავალი</span>
+              </div>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="ბუნება და ცხოველები">
+              <div class="theme-content">
+                <span class="theme-icon">🦌</span>
+                <span class="theme-label">ბუნება და ცხოველები</span>
+              </div>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="ჯადოსნური სამყარო">
+              <div class="theme-content">
+                <span class="theme-icon">✨</span>
+                <span class="theme-label">ჯადოსნური სამყარო</span>
+              </div>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="ოჯახი და სიყვარული">
+              <div class="theme-content">
+                <span class="theme-icon">🏡</span>
+                <span class="theme-label">ოჯახი და სიყვარული</span>
+              </div>
+            </label>
+            <label class="theme-card">
+              <input type="radio" name="theme" value="სიბრძნე და გაკვეთილი">
+              <div class="theme-content">
+                <span class="theme-icon">📚</span>
+                <span class="theme-label">სიბრძნე და გაკვეთილი</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <button id="generateBtn" onclick="generateTale()">
+          <span class="btn-text">მომიყევი ზღაპარი</span>
+          <span class="btn-loading" style="display:none;">ბებია ფიქრობს...</span>
+        </button>
+      </section>
+
+      <section class="tale-section" id="taleSection" style="display:none;">
+        <div class="tale-header">
+          <span>📖</span>
+          <h2>ზღაპარი</h2>
+        </div>
+        <div class="tale-content" id="taleContent"></div>
+      </section>
+
+      <div class="progress-bar" id="progressBar" style="display:none;">
+        <div class="progress-step" data-step="1">
+          <div class="step-icon">📐</div>
+          <div class="step-label">იგონებს</div>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="2">
+          <div class="step-icon">✍️</div>
+          <div class="step-label">წერს</div>
+        </div>
+        <div class="progress-connector"></div>
+        <div class="progress-step" data-step="3">
+          <div class="step-icon">🔍</div>
+          <div class="step-label">ასწორებს</div>
+        </div>
+      </div>
+
+      <div class="error-message" id="errorMessage" style="display:none;"></div>
+    </main>
+
+    <footer>
+      <p>შექმნილია სიყვარულით 🇬🇪</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
